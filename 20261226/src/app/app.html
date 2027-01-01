@@ -1,0 +1,43 @@
+<nav class="navbar navbar-dark bg-primary mb-4">
+  <div class="container">
+    <span class="navbar-brand">เครื่องคิดเลข</span>
+  </div>
+</nav>
+
+<div class="container calculator">
+  <div class="card mb-4">
+    <div class="card-body">
+      <form class="row g-2" (ngSubmit)="calculate()">
+        <div class="col-5">
+          <input type="number" step="any" name="num1" class="form-control" placeholder="ตัวเลขที่ 1" [(ngModel)]="num1">
+        </div>
+        <div class="col-2">
+          <select name="operator" class="form-select" aria-label="เครื่องหมาย" [(ngModel)]="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">×</option>
+            <option value="/">÷</option>
+          </select>
+        </div>
+        <div class="col-5">
+          <input type="number" step="any" name="num2" class="form-control" placeholder="ตัวเลขที่ 2" [(ngModel)]="num2">
+        </div>
+        <div class="col-8">
+          <button type="submit" class="btn btn-primary w-100">คำนวณ</button>
+        </div>
+        <div class="col-4">
+          <button type="button" class="btn btn-outline-secondary w-100" (click)="clear()">ล้าง</button>
+        </div>
+      </form>
+
+      @if (error()) {
+        <div class="alert alert-danger mt-3 mb-0">{{ error() }}</div>
+      }
+      @if (result() !== null) {
+        <div class="result mt-3">{{ result() }}</div>
+      }
+    </div>
+  </div>
+
+  <app-history [items]="history()" (cleared)="clearHistory()" />
+</div>

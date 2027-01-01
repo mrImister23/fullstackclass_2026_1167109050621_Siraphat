@@ -1,0 +1,16 @@
+.calculator {
+  max-width: 560px;
+}
+
+.form-select {
+  padding-left: 8px;
+  padding-right: 24px;
+  background-position: right 6px center;
+}
+
+.result {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
